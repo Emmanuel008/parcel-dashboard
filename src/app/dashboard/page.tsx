@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Image from "next/image";
 
 // Icon Components
 const HomeIcon = () => (
@@ -69,13 +70,17 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen" style={{ backgroundColor: '#FFFFFF' }}>
       {/* Sidebar */}
-      <div className="w-72 bg-blue-900 text-white">
-        <div className="flex items-center gap-2 p-6 border-b border-blue-800">
-          <div className="w-8 h-8 bg-white rounded flex items-center justify-center text-blue-900">
-            <ShieldIcon />
-          </div>
+      <div className="w-72 text-white" style={{ backgroundColor: '#1E293B' }}>
+        <div className="flex items-center gap-2 p-6 border-b" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+          <Image
+            src="/images/parcellogo.png"
+            alt="Parcel Logo"
+            width={60}
+            height={60}
+            className="object-contain"
+          />
           <span className="font-semibold text-lg">Admin Panel</span>
         </div>
         
@@ -86,9 +91,23 @@ export default function Dashboard() {
               onClick={() => setActiveMenu(item.id)}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-lg transition-colors ${
                 activeMenu === item.id
-                  ? "bg-yellow-500 text-blue-900 font-semibold"
-                  : "text-white hover:bg-blue-800"
+                  ? "text-white font-semibold"
+                  : "text-white"
               }`}
+              style={activeMenu === item.id 
+                ? { backgroundColor: '#F59E0B' }
+                : { backgroundColor: 'transparent' }
+              }
+              onMouseEnter={(e) => {
+                if (activeMenu !== item.id) {
+                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (activeMenu !== item.id) {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                }
+              }}
             >
               <div className="flex items-center gap-3">
                 {item.icon}
@@ -119,7 +138,14 @@ export default function Dashboard() {
             </button>
             <button
               onClick={handleLogout}
-              className="px-4 py-2 bg-yellow-500 text-blue-900 font-semibold rounded-lg hover:bg-yellow-600 transition-colors"
+              className="px-4 py-2 text-white font-semibold rounded-lg transition-colors"
+              style={{ backgroundColor: '#F59E0B' }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#D97706';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#F59E0B';
+              }}
             >
               Logout
             </button>
@@ -128,7 +154,7 @@ export default function Dashboard() {
 
         {/* Main Content Area */}
         <main className="flex-1 overflow-y-auto p-8">
-          <div className="bg-white rounded-lg shadow-md p-8">
+          <div className="rounded-lg shadow-md p-8" style={{ backgroundColor: '#F8FAFC' }}>
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">
               {activeMenu === "DASHBOARD" && "Dashboard"}
               {activeMenu === "PARCEL_MANAGEMENT" && "Parcel Management"}
